@@ -1,0 +1,7 @@
+out/
+downloads/
+report.txt
+demo_urls.txt
+*.class
+*.iml
+.idea/
