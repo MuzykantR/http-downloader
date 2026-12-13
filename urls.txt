@@ -1,0 +1,4 @@
+# Ссылки для скачивания (по одной на строку)
+https://raw.githubusercontent.com/openjdk/jdk/master/README.md
+https://raw.githubusercontent.com/openjdk/jdk/master/LICENSE
+https://www.google.com/robots.txt
