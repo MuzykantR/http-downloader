@@ -9,6 +9,9 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/**
+ * Точка входа и консольный интерфейс загрузчика.
+ */
 public class Main {
     private static final long RETRY_DELAY_MS = 1000;
     private static final long PROGRESS_INTERVAL_MS = 1500;

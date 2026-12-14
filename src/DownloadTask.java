@@ -2,6 +2,9 @@ import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
+/**
+ * Модель одной задачи загрузки: URL, файл, прогресс, попытки и управление паузой/отменой.
+ */
 public class DownloadTask {
     private final int id;
     private final String url;
@@ -110,6 +113,9 @@ public class DownloadTask {
         return paused;
     }
 
+    /**
+     * Помечает задачу отмененной и будит поток, если он стоит на паузе.
+     */
     public void requestCancel() {
         synchronized (pauseLock) {
             cancelled = true;
@@ -118,6 +124,9 @@ public class DownloadTask {
         }
     }
 
+    /**
+     * Приостанавливает задачу до вызова resume или отмены.
+     */
     public void pause() {
         synchronized (pauseLock) {
             if (!cancelled) {
@@ -126,6 +135,9 @@ public class DownloadTask {
         }
     }
 
+    /**
+     * Снимает задачу с паузы и будит ожидающий поток.
+     */
     public void resume() {
         synchronized (pauseLock) {
             paused = false;
@@ -133,6 +145,9 @@ public class DownloadTask {
         }
     }
 
+    /**
+     * Блокирует рабочий поток, пока задача находится на паузе.
+     */
     public void waitIfPaused() throws InterruptedException {
         synchronized (pauseLock) {
             while (paused && !cancelled) {

@@ -5,6 +5,9 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.nio.file.Files;
 
+/**
+ * Рабочая задача для скачивания одного файла по HTTP с повторными попытками.
+ */
 public class DownloadWorker implements Runnable {
     private static final int BUFFER_SIZE = 8192;
 
@@ -18,6 +21,9 @@ public class DownloadWorker implements Runnable {
         this.retryDelayMs = retryDelayMs;
     }
 
+    /**
+     * Скачивает файл с учетом паузы, отмены и повторов при временных ошибках.
+     */
     @Override
     public void run() {
         if (isStopped()) {

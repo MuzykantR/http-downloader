@@ -13,6 +13,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * Локальный HTTP-сервер на порту 8080 для демонстрации прогресса, повторов и ошибок без интернета.
+ */
 public class LocalTestServer {
     private final HttpServer server;
     private final ExecutorService executor;
@@ -36,6 +39,9 @@ public class LocalTestServer {
         executor.shutdownNow();
     }
 
+    /**
+     * Записывает список тестовых URL локального сервера в файл.
+     */
     public void writeDemoUrlsFile(Path path) throws IOException {
         String base = "http://127.0.0.1:" + port + "/";
         List<String> lines = new ArrayList<>();

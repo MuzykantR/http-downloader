@@ -4,6 +4,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/**
+ * Итоговый отчет по всем задачам загрузки с сохранением в текстовый файл.
+ */
 public class DownloadReport {
     private final List<DownloadTask> tasks;
     private final long totalDurationMs;
@@ -13,6 +16,9 @@ public class DownloadReport {
         this.totalDurationMs = totalDurationMs;
     }
 
+    /**
+     * Формирует текстовую таблицу по задачам и общую сводку.
+     */
     public String formatText() {
         int completedCount = 0;
         int cancelledCount = 0;
@@ -77,6 +83,9 @@ public class DownloadReport {
         return sb.toString();
     }
 
+    /**
+     * Сохраняет сформированный отчет в UTF-8 файл.
+     */
     public void saveToFile(Path path) throws IOException {
         Files.writeString(path, formatText(), StandardCharsets.UTF_8);
     }

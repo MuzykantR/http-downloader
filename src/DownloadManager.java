@@ -12,6 +12,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+/**
+ * Управляет пулом потоков, очередью загрузок, отменой, паузой и итоговым отчетом.
+ */
 public class DownloadManager {
     private final int maxConcurrent;
     private final int maxRetries;
@@ -31,6 +34,9 @@ public class DownloadManager {
         this.outputDir = outputDir;
     }
 
+    /**
+     * Читает список HTTP/HTTPS ссылок из текстового файла, пропуская пустые строки и комментарии с #.
+     */
     public static List<String> loadUrlsFromFile(Path filePath) throws IOException {
         List<String> lines = Files.readAllLines(filePath, StandardCharsets.UTF_8);
         List<String> urls = new ArrayList<>();
@@ -48,6 +54,9 @@ public class DownloadManager {
         return urls;
     }
 
+    /**
+     * Создает задачи и запускает их в фиксированном пуле потоков.
+     */
     public void startDownloads(List<String> urls) throws IOException {
         Files.createDirectories(outputDir);
         tasks.clear();
@@ -87,6 +96,9 @@ public class DownloadManager {
         return taskId + "_" + name;
     }
 
+    /**
+     * Отменяет отдельную загрузку по ее номеру.
+     */
     public boolean cancelTask(int taskId) {
         DownloadTask task = findTaskById(taskId);
         if (task == null) {
@@ -111,6 +123,9 @@ public class DownloadManager {
         }
     }
 
+    /**
+     * Ставит активную или ожидающую задачу на паузу.
+     */
     public boolean pauseTask(int taskId) {
         DownloadTask task = findTaskById(taskId);
         if (task == null) {
@@ -127,6 +142,9 @@ public class DownloadManager {
         return false;
     }
 
+    /**
+     * Возобновляет задачу, стоящую на паузе.
+     */
     public boolean resumeTask(int taskId) {
         DownloadTask task = findTaskById(taskId);
         if (task == null || !task.isPaused()) {
@@ -139,6 +157,9 @@ public class DownloadManager {
         return true;
     }
 
+    /**
+     * Ждет завершения всех задач и закрывает пул потоков.
+     */
     public void waitForCompletion() {
         if (executor == null) {
             return;
